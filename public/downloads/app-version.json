@@ -1,10 +1,10 @@
 {
-    "version_name": "2.1.26",
-    "version_code": 2080,
-    "release_notes": "Vinetas del empleado: las tarjetas se separan por actividad, asi el Llenado de Bolsas y el Llenado de Display de un mismo producto ya no se mezclan; cada tarjeta muestra el nombre de la actividad. Se mantiene todo lo anterior: jornada maxima de 12 h 30 (750 minutos), tildes y enie corregidas, y campanita de fichas con descripcion, SKU, Capa, fecha y NO EXISTE FICHA.",
-    "apk_filename": "app-empaque-2.1.26-2080.apk",
-    "apk_filename_armeabi_v7a": "app-empaque-2.1.26-2080.apk",
-    "apk_filename_universal": "app-empaque-2.1.26-2080.apk",
+    "version_name": "2.1.27",
+    "version_code": 2081,
+    "release_notes": "La cantidad se pone sola segun la actividad: Sellado de bolsas y Llenado de Display usan el DOBLE de la vinetas (288 pasa a 576, 250 a 500), tanto al escoger la actividad como al asignar el empleado y en el escaneo multiple. Llenado de bolsas, anillado y rezago quedan igual. Se mantiene todo lo anterior: vinetas del empleado separadas por actividad, jornada maxima de 12 h 30 (750 minutos), tildes y enie corregidas, y campanita de fichas con descripcion, SKU, Capa, fecha y NO EXISTE FICHA.",
+    "apk_filename": "app-empaque-2.1.27-2081.apk",
+    "apk_filename_armeabi_v7a": "app-empaque-2.1.27-2081.apk",
+    "apk_filename_universal": "app-empaque-2.1.27-2081.apk",
     "force_update": false,
-    "published_at": "2026-11-27 10:45:00"
+    "published_at": "2026-11-27 11:05:00"
 }
