@@ -1,10 +1,10 @@
 {
-    "version_name": "2.1.27",
-    "version_code": 2081,
-    "release_notes": "La cantidad se pone sola segun la actividad: Sellado de bolsas y Llenado de Display usan el DOBLE de la vinetas (288 pasa a 576, 250 a 500), tanto al escoger la actividad como al asignar el empleado y en el escaneo multiple. Llenado de bolsas, anillado y rezago quedan igual. Se mantiene todo lo anterior: vinetas del empleado separadas por actividad, jornada maxima de 12 h 30 (750 minutos), tildes y enie corregidas, y campanita de fichas con descripcion, SKU, Capa, fecha y NO EXISTE FICHA.",
-    "apk_filename": "app-empaque-2.1.27-2081.apk",
-    "apk_filename_armeabi_v7a": "app-empaque-2.1.27-2081.apk",
-    "apk_filename_universal": "app-empaque-2.1.27-2081.apk",
+    "version_name": "2.1.28",
+    "version_code": 2082,
+    "release_notes": "Al escanear, la app recuerda la actividad y la cantidad del mismo item y codigo de producto para el mismo cargo (rezagadora, llenadora, anilladora...), aunque sea de otro dia o se cierre la app. Si no hay historial usa el puesto del empleado (rezago, llenado, anillado, limpieza) y el sellado de bolsas y llenado de display van al doble de la vinetas. Se mantiene: vinetas del empleado separadas por actividad, jornada maxima de 12 h 30, tildes corregidas y campanita de fichas con SKU y Capa.",
+    "apk_filename": "app-empaque-2.1.28-2082.apk",
+    "apk_filename_armeabi_v7a": "app-empaque-2.1.28-2082.apk",
+    "apk_filename_universal": "app-empaque-2.1.28-2082.apk",
     "force_update": false,
-    "published_at": "2026-11-27 11:05:00"
+    "published_at": "2026-11-27 11:40:00"
 }
