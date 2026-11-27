@@ -111,17 +111,28 @@ class DocumentoEmpaqueController extends Controller
         // del ERP: centesimas de hora proporcionales a los puros.
         $repartoOrdinarias = [];
 
-        if (Schema::hasTable('empleado_horas_ordinarias')) {
+        // Solo los empleados AL DIA (por hora) necesitan las horas ordinarias:
+        // sus viñetas no traen minutos. Para los de tarea, las horas ordinarias
+        // NO se mandan al ERP (solo las horas de las viñetas).
+        $empleadosPorHora = $registros
+            ->filter(fn (VinetaRegistro $r) => $r->esPorHoraOrdinario())
+            ->map(fn (VinetaRegistro $r) => trim((string) $r->empleado_codigo))
+            ->filter()
+            ->unique()
+            ->values()
+            ->all();
+
+        if ($empleadosPorHora !== [] && Schema::hasTable('empleado_horas_ordinarias')) {
             EmpleadoHoraOrdinaria::query()
                 ->where('documento_numero', $documento)
                 ->selectRaw('TRIM(empleado_codigo) AS empleado, SUM(minutos) AS minutos')
                 ->groupBy('empleado_codigo')
                 ->get()
-                ->each(function ($ord) use ($grupos, &$repartoOrdinarias) {
+                ->each(function ($ord) use ($grupos, $empleadosPorHora, &$repartoOrdinarias) {
                     $empleado = trim((string) $ord->empleado);
                     $minutosOrd = (int) $ord->minutos;
 
-                    if ($minutosOrd <= 0) {
+                    if ($minutosOrd <= 0 || ! in_array($empleado, $empleadosPorHora, true)) {
                         return;
                     }
 
@@ -235,7 +246,10 @@ class DocumentoEmpaqueController extends Controller
                 $minutos = (int) $items->sum(fn (VinetaRegistro $r) => (int) ($r->minutos_trabajados ?? 0));
                 $minutosOrdinarias = 0;
 
-                if (Schema::hasTable('empleado_horas_ordinarias')) {
+                // Igual que arriba: las horas ordinarias solo cuentan para los
+                // empleados AL DIA (sus viñetas no traen minutos).
+                if ($items->contains(fn (VinetaRegistro $r) => $r->esPorHoraOrdinario())
+                    && Schema::hasTable('empleado_horas_ordinarias')) {
                     $minutosOrdinarias = (int) EmpleadoHoraOrdinaria::query()
                         ->where('documento_numero', $documento)
                         ->whereRaw('TRIM(empleado_codigo) = ?', [$empleado])

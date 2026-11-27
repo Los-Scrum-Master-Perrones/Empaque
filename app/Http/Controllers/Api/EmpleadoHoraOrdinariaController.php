@@ -907,7 +907,10 @@ class EmpleadoHoraOrdinariaController extends Controller
         // hace el ERP (centesimas proporcionales a los puros).
         $horasOrdinarias = [];
 
-        if (Schema::hasTable('empleado_horas_ordinarias')) {
+        // Solo si el empleado es AL DIA (por hora): sus viñetas no traen
+        // minutos. Para los de tarea, las horas ordinarias NO se mandan al ERP.
+        if ($enviados->contains(fn (VinetaRegistro $r) => $r->esPorHoraOrdinario())
+            && Schema::hasTable('empleado_horas_ordinarias')) {
             EmpleadoHoraOrdinaria::query()
                 ->where('empleado_codigo', $empleado->codigo)
                 ->whereDate('fecha', $fecha)
