@@ -1,10 +1,10 @@
 {
-    "version_name": "2.1.28",
-    "version_code": 2082,
-    "release_notes": "Al escanear, la app recuerda la actividad y la cantidad del mismo item y codigo de producto para el mismo cargo (rezagadora, llenadora, anilladora...), aunque sea de otro dia o se cierre la app. Si no hay historial usa el puesto del empleado (rezago, llenado, anillado, limpieza) y el sellado de bolsas y llenado de display van al doble de la vinetas. Se mantiene: vinetas del empleado separadas por actividad, jornada maxima de 12 h 30, tildes corregidas y campanita de fichas con SKU y Capa.",
-    "apk_filename": "app-empaque-2.1.28-2082.apk",
-    "apk_filename_armeabi_v7a": "app-empaque-2.1.28-2082.apk",
-    "apk_filename_universal": "app-empaque-2.1.28-2082.apk",
+    "version_name": "2.1.29",
+    "version_code": 2083,
+    "release_notes": "Cuando el ERP no acepta un registro (por ejemplo, el producto no tiene linea en la orden de empaque), la app ahora muestra un aviso claro con el producto, SKU, orden y OC, y deja el registro guardado en el sistema como pendiente de ERP. Antes solo decia 'Error al registrar la vinetas en el ERP' y el operador no sabia que corregir. Se mantiene: vinetas del empleado separadas por actividad, cantidad automatica en sellado/display, historial por item/producto/cargo, jornada de 12 h 30, tildes corregidas y campanita con SKU y Capa.",
+    "apk_filename": "app-empaque-2.1.29-2083.apk",
+    "apk_filename_armeabi_v7a": "app-empaque-2.1.29-2083.apk",
+    "apk_filename_universal": "app-empaque-2.1.29-2083.apk",
     "force_update": false,
-    "published_at": "2026-11-27 11:40:00"
+    "published_at": "2026-12-04 12:10:00"
 }
